@@ -5,7 +5,7 @@
 
 ## Quicklist（快速列表）
 Quicklist 将双向链表与紧凑列表结合起来。
-![[download 2.svg]]
+![[红锁多数派.svg]]
 普通链表的内存开销太大，而单个很长的 Listpack 修改成本又太高。
 
 **Quicklist 就是在内存占用与操作效率之间做折中。**

@@ -1,5 +1,5 @@
 
-![[download.svg|700]]
+![[redis字符串数据类型.svg|700]]
 
 SDS 解决了几个问题：
 
