@@ -1,15 +1,17 @@
 # 面试复习进度与交接索引（下次新对话直读）
 
-> **更新日期**：2026-12-08  
-> **当前主攻目标**：**小红书【28届实习】AI全栈工程师 - 跨境电商&支付**（**周四上午面试**；真实 JD 职位类型为**后端开发**：**80% 硬核交易/支付后端 + 20% 驾驭 AI 编程工具区分“能跑通” vs “真的正确”**；兼顾毕马威后端开发实习）  
+> **更新日期**：2026-12-09（上午）  
+> **当前主攻目标**：**小红书【28届实习】AI全栈工程师 - 跨境电商&支付**（**明天周四 12-10 上午面试**；真实 JD 职位类型为**后端开发**：**80% 硬核交易/支付后端 + 20% 驾驭 AI 编程工具区分“能跑通” vs “真的正确”**；兼顾毕马威后端开发实习）  
 > **协作约定与已定型备战打法（下次新对话直接沿用！）**：
 > 1. **全程以用户最新简历上的包装口径为准**（守住单体多模块、开发测试环境压测、原表未加 DB 同用户防重唯一索引等诚实边界，并用大厂演进方案补强）；`lmy-Agent` 不硬吹成重项目，只作“出于兴趣零框架探索过多 Bot 群聊与 Tool Calling、踩过真实工程坑”的诚实加分点；
 > 2. **`D:\mianshi\面试飞轮\后端笔记\` 与用户手写的单条笔记只读不改**；沉淀内容统一维护在下面 4 份复盘文档中；
 > 3. **下次新对话直接读本索引 + 对应复盘文档即可，无需重扫 `BusBooking` / `Department` / `lmy-Agent` 源码！**
-> 4. **已定型「三层攻防备战法」+ 互动偏好（重要！）**：
+> 4. **已定型「三层攻防备战法」+ 互动与表达偏好（重要！）**：
 >    * **每次只讲 1 个点、全用大白话 + 具象比喻/实物示例、绝不一次性刷屏灌输黑话**，讲透一个再走下一个；
+>    * **语气保持克制、客观、不情绪化、不吹捧/不夸大**，客观事实就说客观事实；**少用生硬的“高级包装词”**，凡出现专业简称（如“合并回源”“Upsert”等）必须先翻成大白话讲透，话术优先按用户自然说得出口的朴素表达定稿；
 >    * 每条亮点统一按 **「第 0 层五步主动控场 → 第 1 层顺链路项目拷打（表/Key+SQL+双时序）→ 第 2 层顺关键词八股延伸」** 梳理；
->    * 用户喜欢**顺着底层操作系统/硬件物理原理追问**（CPU/内存/IO/竞争内耗），用底层统一视角吸收最快。
+>    * 用户喜欢**顺着底层操作系统/硬件物理原理与简明源码追问**（CPU 缓存/内存堆与栈/指令/Socket/epoll），用底层统一视角吸收最快；
+>    * **算法手撕由用户自行安排练习，对话内不再代管手撕环节**。
 
 ---
 
@@ -56,7 +58,23 @@
   * **手撕 LRU Cache**：双哨兵零 Bug 模板 + Q54 3 句话（HashMap `O(1)` 查、双向链表 `O(1)` 删前驱、`Node` 必存 `key` 同步删 Map）。
 * **跨境电商 & 支付全景底图**（校车复盘 5.5 节）+ **Spring `@Transactional` 5 步底层模型**（校车复盘第七节）。
 
-### 🔥 考前最后收尾（周三 → 周四上午）
-1. **周二晚 / 周三上午（15 分钟）**：不看答案亲手默写 1 遍 `LRUCache`（重点检查 `addFirst` 指针顺序与 `map.remove(oldest.key)`）；
-2. **周三下午（30～40 分钟）**：做 1 场**小红书原味轻松模拟面**（80% 后端场景/原理追问 + 1 题 JD 纠正 AI 代码 + 1 题项目深挖），专练**大白话直击要害**；
+* **🔥 12-08 晚 ～ 12-09 上午增量突破（结合 GPT 模拟面 64 分暴露的短板全部精准补齐！详见 [小红书-考前10分钟速览卡.md](小红书-考前10分钟速览卡.md) 与两份项目复盘）**：
+  * **8 张卡 6 处细节彻底扫清**：卡 1 完整预占 Lua 脚本（上查下写 + `DECR`/`SADD`/`ZADD` 含义）；卡 4 持久化补偿表 7 字段结构 + Canal 伪装从库听 Binlog 客观取舍；卡 6 联合唯一索引在本项目下 **`(item_id, user_id)` 即够用**、外层 `try...finally` 放锁 vs `afterCommit()` 删缓存代码对比；卡 7 分清内层 `TransactionTemplate` 独立短事务 vs `.exceptionally()` 异步异常兜底；卡 8 模板+策略扒掉黑话还原最朴素代码、`#{}` vs `${}` 在 `ORDER BY` 下的 JDBC `PreparedStatement` 预编译原理；
+  * **JUC 四大核心块全面补平（解决模拟面最大 P0 软肋）**：
+    1. **JMM + `volatile` 底层硬件**：CPU 核 L1/L2 + `Store Buffer` + MESI 协议，x86 写后插 `lock addl $0x0, (%rsp)` 刷写缓冲/使他核缓存行 `Invalid`/禁重排；**红线：`volatile` 只保可见性与有序性，绝不保原子性！**
+    2. **`count++` + CAS + `synchronized` + AQS**：`count++` 读-改-写三步非原子 → `AtomicInteger`（`volatile` + `lock cmpxchg` CAS 自旋，高并发换 `LongAdder`，ABA 用版本号）；`synchronized` 对象头 64 位 `Mark Word` + 线程栈临时 `Lock Record` 备份原 `Mark Word` + 锁升级（JDK 15 默认废弃偏向锁）+ `ObjectMonitor` 4 字段；`AQS`（`ReentrantLock` 内部组合 `Sync extends AQS`，`volatile int state` 在**共享堆内存**非线程栈 + FIFO 双向队列 `LockSupport.park/unpark`，一通百通 `CountDownLatch`/`Semaphore`/`ReadWriteLock`）；
+    3. **`ConcurrentHashMap`**：JDK 7 分段锁 → JDK 8 `CAS + synchronized` 锁单个桶头节点、`volatile` 无锁读、禁 `null` 键值；
+    4. **`ThreadLocal` 源码级打通**：数据存在每条 `Thread` 自己的 `ThreadLocalMap threadLocals`（核心目的：消灭多线程竞争实现彻底无锁），`ThreadLocal` 只是入口与 key；`Entry extends WeakReference<ThreadLocal>`（`key` 弱引用、`value` 强引用）；叠加线程池线程不销毁 → `Thread → Map → Entry → value` 强引用链不断引发内存泄漏（及 `static final` 忘 `remove()` 致跨请求串号）→ 用完必在 `finally`/`afterCompletion` 调 `remove()`；
+  * **Tomcat / Socket / NIO(`epoll`) / Java 21 虚拟线程全链路**：Tomcat 4 站流转（内核 Socket → Connector NIO/`epoll` 盯 8192 连接 → 200 工作线程池 → `DispatcherServlet`/拦截器/业务代码）；物理对比（1 空闲 Socket 仅几～十几 KB vs 1 OS 线程 ~1MB 栈）；BIO → NIO(`epoll`) → 虚拟线程（JVM 堆几 KB，遇 IO 自动 `unmount/mount` 释放 OS 载体线程，不建议池化复用、限流用 `Semaphore`，JDK 21 `synchronized` Pinning 坑；大厂现状：存量核心 JDK 8/17 线程池隔离+动态线程池+Sentinel，新 AI/高 IO 网关用虚拟线程或 Netty/Go）；
+  * **GPT 模拟面 6 大硬口误/漏洞全校准**：
+    1. **校车异步返回时机 + 请求级回滚**：入口返“排队受理中 + `requestId`”（非预约成功），轮询到 `SUCCESS` 才算成功；防同用户二次预约 ABA 误回滚 → `users:{scheduleId}` 从 Set 升为 **`Hash(field=userId, value=requestId)`**，回滚 Lua 比对 `HGET == requestId` 才 `HDEL + INCR`；
+    2. **压测追问纯人话应答**：诚实承认只测了入口响应，补全链路思路（下单到落库总耗时与消化速度 + MySQL 是否仍卡顿 + 压完核对 0 超卖/0 漏单）；
+    3. **缓存击穿无锁等待**：手写 `SET NX EX` 是 `sleep` 短休眠有限次重试（**绝不说“挂起”**），Redisson 才是 Pub/Sub + `Semaphore`；大厂常规读优先**单机合并查库**（`ConcurrentHashMap.putIfAbsent` + `CompletableFuture` 或 `Caffeine.get`）；
+    4. **MySQL 锁与当前读纠偏**：**当前读直接读聚簇索引数据页最新已提交真实行 + 加锁，不是读 `undo log`！** 清晰区分表级意向锁 `IS/IX` vs 行级 4 兄弟（记录锁 / 间隙锁 / 临键锁 / 插入意向锁；核心分界：**只有 `SELECT ... FOR UPDATE` 查空行才加间隙锁致双事务插入意向锁死锁，正常 `INSERT` 不加间隙锁**）；补齐 `ON DUPLICATE KEY UPDATE` 自增 ID 跳号原理、MySQL 5.7 同唯一键 S→X 死锁边界及大厂“先 `UPDATE` 影响 0 行再 `INSERT` 撞唯一键补 `UPDATE`”写法；
+    5. **跨境支付 4 独立入口 + 跨系统退款幂等协议**：`POST /order/create`（含 30min 延迟闹钟）→ `POST /pay/create` → `POST /pay/callback`（验签/核金额币种/条件更新 + 主动查单“推拉结合”）→ `order.close.queue`（已付直接 ACK，未付先主动查单+关单再放库存）；**跨系统退款防重必须靠商户侧全局唯一退款请求号 `out_refund_no`（幂等键）**，超时重试带同一个 `out_refund_no` 由第三方唯一约束兜底；分清**回调（对方推）** vs **主动查单/关单（我方拉）**；
+    6. **AI 客服 Agent 工程底牌**：亮出 `lmy-Agent` 原生 Tool Calling + 轮次熔断经验；严格区分**只读工具（可有限重试） vs 写工具（Agent Runtime 绝不盲目自动重试 + 代码层物理隔离不传非授权工具 + 人工二次确认 Human-in-the-loop + `tool_call_id`/业务幂等键双层防重 + 服务端从登录态强注 `userId` 绝不信任模型传参）**。
+
+### 🔥 考前最后收尾（周三下午/晚 → 周四上午）
+1. **周三下午（可选，30～40 分钟）**：开新对话直接做 1 场**不含手撕的轻松实战口述模拟面**，专门检验今天补齐的 **JUC（`volatile`/`count++`/`synchronized`/AQS/`ThreadLocal`）+ MySQL 锁/当前读 + 跨境支付幂等 + AI 读写工具分层** 能否用大白话流畅准确答出来，练习**草稿纸记多小问防漏答**；
+2. **手撕算法**：用户自行线下练习，对话不代管；
 3. **周四上午考前**：只看 [小红书-考前10分钟速览卡.md](小红书-考前10分钟速览卡.md) 10 分钟，早睡稳上场！
